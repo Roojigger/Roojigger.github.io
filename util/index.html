@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mute a selected frequency range from your microphone audio.">
+  <title>RangeMute</title>
+  <link rel="stylesheet" href="rangemute.css">
+  <script src="rangemute.js" defer></script>
+</head>
+<body>
+  <main class="panel">
+    <a class="back-link" href="../../">← Home</a>
+    <p class="eyebrow">LIVE AUDIO TOOL</p>
+    <h1>RangeMute</h1>
+    <p class="intro">Mute a band of frequencies from your microphone and listen to the filtered audio through your speakers.</p>
+
+    <section class="controls" aria-labelledby="range-heading">
+      <h2 id="range-heading">Frequency range</h2>
+      <p class="hint">Set the lower and upper edges of the range to remove.</p>
+
+      <div class="frequency-control">
+        <label for="low-frequency">Lower edge</label>
+        <div class="input-row">
+          <input id="low-frequency" type="number" min="20" max="20000" step="1" value="500" inputmode="numeric">
+          <span>Hz</span>
+        </div>
+        <input id="low-slider" type="range" min="0" max="1000" value="467" aria-label="Lower edge slider">
+      </div>
+
+      <div class="frequency-control">
+        <label for="high-frequency">Upper edge</label>
+        <div class="input-row">
+          <input id="high-frequency" type="number" min="20" max="20000" step="1" value="2000" inputmode="numeric">
+          <span>Hz</span>
+        </div>
+        <input id="high-slider" type="range" min="0" max="1000" value="667" aria-label="Upper edge slider">
+      </div>
+      <p id="range-message" class="range-message" aria-live="polite"></p>
+    </section>
+
+    <div class="actions">
+      <button id="start-button" type="button">Start microphone</button>
+      <button id="stop-button" type="button" class="stop-button" disabled>Stop</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite">Microphone is off.</p>
+    <p class="notice">Microphone access requires permission and a secure connection (HTTPS or localhost). Use headphones to avoid speaker feedback.</p>
+  </main>
+</body>
+</html>
